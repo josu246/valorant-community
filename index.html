@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma independiente de torneos y duelos de nuestra comunidad de VALORANT.">
+  <title>VCT Community | Torneos de la comunidad</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Cerrar menú"></button>
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <a class="brand sidebar-brand" href="#" data-page="inicio">
+      <span class="brand-mark">V</span><span>VCT <b>COMMUNITY</b><small>COMPETITIVE HUB</small></span>
+    </a>
+    <div class="sidebar-label">MENÚ PRINCIPAL</div>
+    <nav class="main-nav" id="mainNav">
+      <a href="#" data-page="inicio" class="nav-link active"><span>⌂</span> Inicio</a>
+      <a href="#" data-page="torneos" class="nav-link"><span>▦</span> Torneos</a>
+      <a href="#" data-page="clips" class="nav-link"><span>▶</span> Bóveda de Clips</a>
+      <a href="#" data-page="duelos" class="nav-link"><span>⚔</span> Duelos</a>
+      <a href="#" data-page="equipos" class="nav-link"><span>♟</span> Equipos</a>
+      <a href="#" data-page="clasificacion" class="nav-link"><span>▤</span> Clasificación</a>
+      <a href="#" data-page="jugadores" class="nav-link"><span>♙</span> Jugadores</a>
+      <a href="#" data-page="admin"
+       id="adminNavLink"
+       class="nav-link admin-only hidden"
+       aria-label="Administración">
+      <span>⚙</span> Administración
+    </a>
+    </nav>
+    <div class="sidebar-label community-label">COMUNIDAD</div>
+    <nav class="main-nav community-nav">
+      <a href="#" data-page="contacto" class="nav-link"><span>✉</span> Contactar</a>
+      <a href="#" data-page="comentarios" class="nav-link"><span>▱</span> Comentarios</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="sidebar-status"></span> Comunidad independiente</div>
+  </aside>
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" title="Abrir menú">☰</button>
+    <div class="topbar-context"><span class="eyebrow">VALORANT COMMUNITY</span><small>PLATAFORMA COMPETITIVA</small></div>
+    <div class="account-area" id="accountArea">
+      <button class="btn btn-outline" id="loginButton">Iniciar sesión</button>
+      <button class="btn btn-primary" id="registerButton">Registrarse</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-inicio">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow"><i></i> UNA COMUNIDAD. UNA COMPETENCIA.</span>
+          <h1>DEMUESTRA DE<br><span>QUÉ ESTÁS HECHO.</span></h1>
+          <p>Compite, forma tu equipo y deja tu marca en los torneos de nuestra comunidad.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" data-go="torneos">EXPLORAR TORNEOS</button>
+            <button class="btn btn-ghost btn-large" data-go="clasificacion">VER CLASIFICACIÓN</button>
+          </div>
+          <p class="disclaimer">Plataforma comunitaria independiente. No está afiliada ni respaldada por Riot Games.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-emblem">V</div><div class="hero-cross">+</div>
+          <span class="hero-art-label hero-art-label-top">VCT // SYSTEM ONLINE</span>
+          <span class="hero-art-label hero-art-label-bottom">COMPETITIVE NETWORK <i></i></span>
+          <span class="hero-art-axis axis-x"></span><span class="hero-art-axis axis-y"></span>
+          <span class="hero-art-core"></span>
+        </div>
+        <div class="hero-side-code" aria-hidden="true"><span>01</span><i></i><span>VCT</span><i></i><span>26</span></div>
+        <div class="hero-grid-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="home-signal-bar">
+        <div class="home-signal-status"><i></i><span>SISTEMA ACTIVO</span></div>
+        <span class="home-signal-divider"></span>
+        <span>UN HUB PARA JUGADORES COMPETITIVOS</span>
+        <span class="home-signal-code">VCT_COMMUNITY <b>//</b> 2026</span>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <section class="home-quick-access" aria-label="Accesos rápidos">
+        <div class="home-quick-heading"><span class="eyebrow">CENTRO DE OPERACIONES</span><span>SELECCIONA TU SIGUIENTE OBJETIVO</span></div>
+        <div class="home-quick-grid">
+          <button class="home-quick-card" data-go="torneos"><span class="home-quick-icon">▦</span><span class="home-quick-copy"><b>TORNEOS</b><small>Encuentra tu próxima competencia</small></span><em>↗</em></button>
+          <button class="home-quick-card" data-go="duelos"><span class="home-quick-icon">⚔</span><span class="home-quick-copy"><b>ENFRENTAMIENTOS</b><small>Consulta los próximos duelos</small></span><em>↗</em></button>
+          <button class="home-quick-card" data-go="clasificacion"><span class="home-quick-icon">▤</span><span class="home-quick-copy"><b>CLASIFICACIÓN</b><small>Revisa quién domina el ranking</small></span><em>↗</em></button>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-heading">
+          <div><span class="eyebrow">NO TE QUEDES FUERA</span><h2>TORNEOS DESTACADOS</h2></div>
+          <button class="text-button" data-go="torneos">VER TODOS ↗</button>
+        </div>
+        <div class="cards-grid" id="featuredTournaments"></div>
+      </section>
+      <section class="section-block">
+        <div class="section-heading"><div><span class="eyebrow">EL SIGUIENTE DESAFÍO</span><h2>PRÓXIMOS DUELOS</h2></div><button class="text-button" data-go="duelos">VER DUELOS ↗</button></div>
+        <div id="homeMatches" class="match-list"></div>
+      </section>
+    </section>
+
+    <section class="page" id="page-torneos">
+      <div class="page-heading"><div><span class="eyebrow">COMPITE POR LA VICTORIA</span><h1>TORNEOS</h1><p>Encuentra una competencia y demuestra tu nivel.</p></div>
+        <button class="btn btn-primary admin-only hidden" id="createTournamentButton">＋ CREAR TORNEO</button>
+      </div>
+      <div id="tournamentHud" class="duel-hud" role="group" aria-label="Filtrar torneos por estado"></div>
+      <div class="toolbar">
+        <input type="search" id="tournamentSearch" placeholder="Buscar torneo...">
+        <select id="modeFilter"><option value="">Todas las modalidades</option><option>1 vs 1</option><option>2 vs 2</option><option>3 vs 3</option><option>4 vs 4</option><option>5 vs 5</option></select>
+        <select id="statusFilter"><option value="">Todos los estados</option><option value="Abierto">Inscripción abierta</option><option value="En curso">En curso</option><option value="Finalizado">Finalizados</option></select>
+      </div>
+      <div class="cards-grid" id="tournamentList"></div>
+      <p class="empty-state hidden" id="tournamentEmpty">No se encontraron torneos.</p>
+    </section>
+
+    <section class="page" id="page-duelos">
+      <div class="page-heading"><div><span class="eyebrow">CADA RONDA CUENTA</span><h1>ENFRENTAMIENTOS</h1><p>Consulta los enfrentamientos y sus resultados.</p></div></div>
+      <div id="duelHud" class="duel-hud" role="group" aria-label="Filtrar duelos"></div>
+      <div id="matchesList" class="match-list duel-list"></div>
+    </section>
+
+    <section class="page" id="page-equipos">
+      <div class="page-heading"><div><span class="eyebrow">LA VICTORIA SE CONSTRUYE EN EQUIPO</span><h1>EQUIPOS</h1><p>Forma tu escuadra y prepárate para competir.</p></div>
+        <button class="btn btn-primary" id="createTeamButton">＋ CREAR EQUIPO</button>
+      </div>
+      <div id="teamsHud" class="duel-hud hud-6" role="group" aria-label="Filtrar equipos por modalidad"></div>
+      <div class="cards-grid" id="teamsList"></div>
+    </section>
+
+    <section class="page" id="page-clasificacion">
+      <div class="page-heading"><div><span class="eyebrow">EL RENDIMIENTO HABLA</span><h1>CLASIFICACIÓN</h1><p>Ranking competitivo de la comunidad. Cada resultado finalizado actualiza automáticamente las estadísticas.</p></div><span class="live-indicator">● DATOS EN VIVO</span></div>
+      <div class="ranking-stats" id="rankingStats"></div>
+      <div class="ranking-rules"><b>SISTEMA DE PUNTUACIÓN</b><span><strong>3 PTS</strong> por victoria</span><span><strong>0 PTS</strong> por derrota</span><span>Orden: puntos → victorias → porcentaje</span></div>
+      <p class="ranking-notice" id="rankingNotice" aria-live="polite"></p>
+      <div class="table-wrap ranking-table-wrap"><table class="ranking-table"><thead><tr><th>#</th><th>JUGADOR</th><th>PTS</th><th>VICTORIAS</th><th>DERROTAS</th><th>PARTIDAS</th><th>VICTORIAS %</th><th>TORNEOS</th><th>TÍTULOS</th><th>RACHA</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-jugadores">
+      <div class="pl-ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="page-heading"><div><span class="eyebrow">CONOCE A LA COMUNIDAD</span><h1 class="pl-title">JUGADORES</h1><p>Participantes registrados en esta plataforma.</p></div></div>
+      <div class="pl-stats" id="playersStats"></div>
+      <div class="pl-toolbar">
+        <label class="pl-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="playersSearch" placeholder="Buscar por nombre, Riot ID o agente…" autocomplete="off" aria-label="Buscar jugadores"></label>
+        <div class="pl-sort" id="playersSort" role="group" aria-label="Ordenar jugadores">
+          <button type="button" class="active" data-sort="points">PUNTOS</button>
+          <button type="button" data-sort="wins">VICTORIAS</button>
+          <button type="button" data-sort="winrate">% VICTORIAS</button>
+          <button type="button" data-sort="name">A–Z</button>
+        </div>
+      </div>
+      <div class="pl-grid" id="playersList"></div>
+    </section>
+
+    <section class="page" id="page-contacto">
+      <div class="page-heading"><div><span class="eyebrow">ESTAMOS PARA AYUDARTE</span><h1>CONTACTO</h1><p>Comunícate con los administradores y encargados de la comunidad.</p></div></div>
+      <div class="contact-grid contact-grid-fx">
+        <article class="contact-card cc twitch" style="--brand:#9146ff;--brand2:#d3b8ff">
+          <div class="cc-bg" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <div class="cc-glow" aria-hidden="true"></div>
+          <div class="cc-scan" aria-hidden="true"></div>
+          <span class="cc-corner tl"></span><span class="cc-corner tr"></span><span class="cc-corner bl"></span><span class="cc-corner br"></span>
+          <div class="cc-top">
+            <div class="cc-logo" aria-hidden="true"><span class="cc-ring"></span><span class="cc-pulse"></span><svg viewBox="0 0 24 24" class="cc-svg"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.43l-3 3v-3H6.857V1.714h13.714z"/></svg></div>
+            <span class="cc-status"><i></i> CONECTAR</span>
+          </div>
+          <span class="cc-eyebrow">STREAMING</span>
+          <h2>Twitch</h2>
+          <p>Transmisiones, torneos en vivo y actividades de DanielGC0305.</p>
+          <span class="cc-handle">@danielgc0305</span>
+          <a class="btn cc-btn" href="https://www.twitch.tv/danielgc0305" target="_blank" rel="noopener noreferrer"><span>VISITAR TWITCH</span><em>↗</em></a>
+        </article>
+        <article class="contact-card cc kick" style="--brand:#53fc18;--brand2:#c4ffa8">
+          <div class="cc-bg" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <div class="cc-glow" aria-hidden="true"></div>
+          <div class="cc-scan" aria-hidden="true"></div>
+          <span class="cc-corner tl"></span><span class="cc-corner tr"></span><span class="cc-corner bl"></span><span class="cc-corner br"></span>
+          <div class="cc-top">
+            <div class="cc-logo" aria-hidden="true"><span class="cc-ring"></span><span class="cc-pulse"></span><svg viewBox="0 0 24 24" class="cc-svg"><path fill="currentColor" d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8z"/></svg></div>
+            <span class="cc-status"><i></i> CONECTAR</span>
+          </div>
+          <span class="cc-eyebrow">STREAMING</span>
+          <h2>Kick</h2>
+          <p>Sigue el canal de DanielGC99 y no te pierdas ningún directo.</p>
+          <span class="cc-handle">@danielgc99</span>
+          <a class="btn cc-btn" href="https://kick.com/danielgc99" target="_blank" rel="noopener noreferrer"><span>VISITAR KICK</span><em>↗</em></a>
+        </article>
+        <article class="contact-card cc discord" style="--brand:#5865f2;--brand2:#aab2ff">
+          <div class="cc-bg" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <div class="cc-glow" aria-hidden="true"></div>
+          <div class="cc-scan" aria-hidden="true"></div>
+          <span class="cc-corner tl"></span><span class="cc-corner tr"></span><span class="cc-corner bl"></span><span class="cc-corner br"></span>
+          <div class="cc-top">
+            <div class="cc-logo" aria-hidden="true"><span class="cc-ring"></span><span class="cc-pulse"></span><svg viewBox="0 0 24 24" class="cc-svg"><path fill="currentColor" d="M5.2 4.6C7 3.7 8.9 3.2 10.9 3l.4.9c.9-.1 1.5-.1 1.4-.1s.5 0 1.4.1l.4-.9c2 .2 3.9.7 5.7 1.6 1.9 2.8 2.8 5.9 2.6 9.5-1.4 1-2.9 1.8-4.5 2.300l-1-1.600c.5-.2 1-.4 1.400-.7l-.3-.2c-2.600 1.200-5.600 1.200-8.200 0l-.3.200c.5.3.9.5 1.400.7l-1 1.600c-1.600-.5-3.100-1.300-4.500-2.300-.2-3.600.7-6.700 2.600-9.500z"/><ellipse cx="8.900" cy="11.400" rx="1.800" ry="2" fill="#0b0e18"/><ellipse cx="15.100" cy="11.400" rx="1.800" ry="2" fill="#0b0e18"/></svg></div>
+            <span class="cc-status"><i></i> CONECTAR</span>
+          </div>
+          <span class="cc-eyebrow">CONTACTO DIRECTO</span>
+          <h2>Discord</h2>
+          <p>Contacta directamente con el encargado mediante su perfil.</p>
+          <span class="cc-handle">Perfil de Discord</span>
+          <a class="btn cc-btn" href="https://discord.com/users/1283985861607948290" target="_blank" rel="noopener noreferrer"><span>ABRIR DISCORD</span><em>↗</em></a>
+        </article>
+        <article class="contact-card cc youtube" style="--brand:#ff2b2b;--brand2:#ff9a9a">
+          <div class="cc-bg" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <div class="cc-glow" aria-hidden="true"></div>
+          <div class="cc-scan" aria-hidden="true"></div>
+          <span class="cc-corner tl"></span><span class="cc-corner tr"></span><span class="cc-corner bl"></span><span class="cc-corner br"></span>
+          <div class="cc-top">
+            <div class="cc-logo" aria-hidden="true"><span class="cc-ring"></span><span class="cc-pulse"></span><svg viewBox="0 0 24 24" class="cc-svg"><path fill="currentColor" d="M23.5 6.200a3 3 0 0 0-2.100-2.100C19.500 3.600 12 3.600 12 3.600s-7.500 0-9.400.5A3 3 0 0 0 .5 6.200C0 8.100 0 12 0 12s0 3.900.5 5.800a3 3 0 0 0 2.100 2.100c1.900.5 9.400.5 9.400.5s7.500 0 9.400-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-5.800.5-5.800s0-3.900-.5-5.800z"/><path fill="#0b0e18" d="M9.600 15.600V8.400l6.200 3.600z"/></svg></div>
+            <span class="cc-status"><i></i> CONECTAR</span>
+          </div>
+          <span class="cc-eyebrow">VIDEOS Y CONTENIDO</span>
+          <h2>YouTube</h2>
+          <p>Videos, resúmenes y momentos de la comunidad en el canal de DanielGC99.</p>
+          <span class="cc-handle">@DanielCruz-sn7lc</span>
+          <a class="btn cc-btn" href="https://www.youtube.com/@DanielCruz-sn7lc" target="_blank" rel="noopener noreferrer"><span>VISITAR YOUTUBE</span><em>↗</em></a>
+        </article>
+        <article class="contact-card cc tiktok" style="--brand:#25f4ee;--brand2:#fe2c55">
+          <div class="cc-bg" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <div class="cc-glow" aria-hidden="true"></div>
+          <div class="cc-scan" aria-hidden="true"></div>
+          <span class="cc-corner tl"></span><span class="cc-corner tr"></span><span class="cc-corner bl"></span><span class="cc-corner br"></span>
+          <div class="cc-top">
+            <div class="cc-logo" aria-hidden="true"><span class="cc-ring"></span><span class="cc-pulse"></span><svg viewBox="0 0 24 24" class="cc-svg"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div>
+            <span class="cc-status"><i></i> CONECTAR</span>
+          </div>
+          <span class="cc-eyebrow">VIDEOS CORTOS</span>
+          <h2>TikTok</h2>
+          <p>Clips, momentos y contenido rápido de la comunidad en el perfil de DanielGC0305.</p>
+          <span class="cc-handle">@danielgc0305</span>
+          <a class="btn cc-btn" href="https://www.tiktok.com/@danielgc0305" target="_blank" rel="noopener noreferrer"><span>VISITAR TIKTOK</span><em>↗</em></a>
+        </article>
+      </div>
+      <p class="community-note">La comunidad es independiente y no representa oficialmente a Riot Games.</p>
+    </section>
+
+    <section class="page" id="page-comentarios">
+      <div class="page-heading"><div><span class="eyebrow">TU OPINIÓN CUENTA</span><h1>COMENTARIOS</h1><p>Comparte sugerencias, reporta problemas o deja tu opinión sobre la plataforma.</p></div></div>
+      <div class="cm-ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cm-stats" id="commentStats" aria-live="polite"></div>
+      <div class="comment-compose panel cm-compose">
+        <span class="cc-corner tl"></span><span class="cc-corner tr"></span><span class="cc-corner bl"></span><span class="cc-corner br"></span>
+        <div class="cm-compose-head">
+          <div class="cm-me" id="commentComposerAvatar" aria-hidden="true"><span class="cm-me-ring"></span><b>?</b></div>
+          <div><span class="eyebrow">NUEVA TRANSMISIÓN</span><h2>ESCRIBE TU COMENTARIO</h2></div>
+        </div>
+        <p class="muted-copy">No existe un límite de publicaciones ni tiempo de espera. Los mensajes con lenguaje ofensivo se enviarán a revisión administrativa.</p>
+        <p id="commentLoginNotice" class="muted-copy cm-notice" aria-live="polite"></p>
+        <form id="communityCommentForm">
+          <textarea id="communityCommentText" class="form-control comment-input" maxlength="1000" minlength="2" required placeholder="¿Qué te gustaría compartir con la comunidad? (2 a 1,000 caracteres)"></textarea>
+          <div class="cm-meter" aria-hidden="true"><i id="commentMeter"></i></div>
+          <div class="comment-compose-footer"><span id="commentCharCount">0 / 1000</span><button class="btn btn-primary cm-send" type="submit"><span>PUBLICAR COMENTARIO</span><em>➤</em></button></div>
+        </form>
+      </div>
+      <div class="comments-heading" id="commentsAnchor"><div><span class="eyebrow">VOCES DE LA COMUNIDAD</span><h2>PUBLICACIONES RECIENTES</h2></div><span id="commentsTotal" class="comments-total">0 comentarios</span></div>
+      <div class="cm-toolbar">
+        <label class="cm-search"><span>⌕</span><input type="search" id="commentSearch" placeholder="Buscar por texto o autor..." autocomplete="off"></label>
+        <div class="cm-sort" role="group" aria-label="Ordenar comentarios">
+          <button type="button" class="active" data-comment-sort="recent">▼ MÁS RECIENTES</button>
+          <button type="button" data-comment-sort="old">▲ MÁS ANTIGUOS</button>
+        </div>
+      </div>
+      <div id="communityCommentsList" class="community-comments"><p class="empty-state">Cargando comentarios...</p></div>
+      <div class="pagination" id="commentsPagination"></div>
+    </section>
+
+    <section class="page" id="page-clips">
+      <div class="page-heading"><div><span class="eyebrow">CLUTCH &amp; CHAOS</span><h1>BÓVEDA DE CLIPS</h1><p>Las jugadas que hicieron historia en nuestros torneos y los momentos que nos hicieron reír.</p></div></div>
+      <div id="clipsRoot" class="cv-root"><p class="empty-state">Cargando clips...</p></div>
+    </section>
+
+    <section class="page" id="page-perfil">
+      <div class="page-heading"><div><span class="eyebrow">TU IDENTIDAD EN LA COMUNIDAD</span><h1>MI PERFIL</h1><p>Personaliza cómo te ven los demás jugadores.</p></div></div>
+      <div id="profileEditor" class="profile-editor"></div>
+    </section>
+
+    <section class="page" id="page-admin">
+      <div class="page-heading"><div><span class="eyebrow">CONTROL DE LA COMUNIDAD</span><h1>ADMINISTRACIÓN</h1><p>Corrige inscripciones, modifica equipos y administra torneos y usuarios.</p></div></div>
+      <div class="admin-summary panel"><h3>Resumen general</h3><div id="adminStats" class="admin-stats"></div></div>
+      <div class="admin-tabs">
+        <button class="admin-tab-button active" data-admin-tab="inscripciones">INSCRIPCIONES</button>
+        <button class="admin-tab-button" data-admin-tab="equipos">EQUIPOS</button>
+        <button class="admin-tab-button" data-admin-tab="torneos">TORNEOS</button>
+        <button class="admin-tab-button" data-admin-tab="usuarios">USUARIOS</button>
+        <button class="admin-tab-button" data-admin-tab="comentarios">COMENTARIOS PENDIENTES</button>
+      </div>
+      <div class="admin-tab-panel active" id="admin-tab-inscripciones"><div class="section-heading"><div><span class="eyebrow">PARTICIPANTES</span><h2>INSCRIPCIONES REGISTRADAS</h2></div></div><div id="adminRegistrationsList" class="admin-list"></div></div>
+      <div class="admin-tab-panel" id="admin-tab-equipos"><div class="section-heading"><div><span class="eyebrow">GESTIÓN DE ESCUADRAS</span><h2>EQUIPOS REGISTRADOS</h2></div></div><div id="adminTeamsList" class="admin-list"></div></div>
+      <div class="admin-tab-panel" id="admin-tab-torneos"><div class="section-heading"><div><span class="eyebrow">COMPETICIONES</span><h2>TORNEOS CREADOS</h2></div><button class="btn btn-primary" data-admin-create-tournament>＋ CREAR TORNEO</button></div><div id="adminTournamentsList" class="admin-list"></div></div>
+      <div class="admin-tab-panel" id="admin-tab-usuarios"><div class="section-heading"><div><span class="eyebrow">MIEMBROS</span><h2>USUARIOS REGISTRADOS</h2></div></div><div id="adminUsersList" class="admin-list"></div></div>
+      <div class="admin-tab-panel" id="admin-tab-comentarios"><div class="section-heading"><div><span class="eyebrow">REVISIÓN DE CONTENIDO</span><h2>COMENTARIOS QUE REQUIEREN APROBACIÓN</h2></div></div><p class="muted-copy">Solo aparecen aquí los comentarios detectados automáticamente como posiblemente ofensivos. Puedes publicarlos o rechazarlos.</p><div id="adminFlaggedComments" class="admin-list"></div><div class="section-heading admin-all-comments-heading"><div><span class="eyebrow">GESTIÓN GENERAL</span><h2>COMENTARIOS PUBLICADOS Y RECHAZADOS</h2></div></div><p class="muted-copy">Desde aquí puedes eliminar comentarios que ya fueron publicados o restaurar comentarios rechazados.</p><div id="adminAllComments" class="admin-list"></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="brand"><span class="brand-mark">V</span><span>VCT <b>COMMUNITY</b><small>COMPETITIVE HUB</small></span></div><p>Proyecto comunitario independiente. VALORANT y Riot Games son marcas de sus respectivos propietarios.</p><span>© <span id="year"></span> VCT Community</span></footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/tournaments.js"></script>
+  <script src="js/clips.js"></script>
+  <script src="js/matches.js"></script>
+  <script src="js/rankings.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/contact-fx.js"></script>
+</body>
+</html>
