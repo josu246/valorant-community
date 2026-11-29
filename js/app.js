@@ -6,7 +6,12 @@ function uid(prefix = "id") { return prefix + "_" + crypto.randomUUID(); }
 function escapeHTML(value = "") { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(message) { const el = document.getElementById("toast"); if (!el) return; el.textContent = message; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2800); }
 function currentUser() { return db.users.find(u => u.id === db.currentUser) || null; }
-function isAdmin() { return ["admin", "organizer", "moderator"].includes(currentUser()?.role); }
+// Administrador: puede gestionar roles. Staff: administrador, organizador o moderador.
+function isAdmin() { return currentUser()?.role === "admin"; }
+function isStaff() { return ["admin", "organizer", "moderator"].includes(currentUser()?.role); }
+function currentRoleLabel() {
+  return ({ admin: "ADMINISTRADOR", organizer: "ORGANIZADOR", moderator: "MODERADOR", player: "JUGADOR" })[currentUser()?.role] || "JUGADOR";
+}
 function requireLogin() { if (currentUser()) return true; showAuthModal("login"); toast("Inicia sesión para continuar."); return false; }
 function modeSize(mode) { return Number(String(mode).split(" ")[0]) || 1; }
 function getUserName(id) { return db.users.find(u => u.id === id)?.name || "Usuario eliminado"; }
@@ -42,7 +47,7 @@ async function refreshDB() {
 }
 async function safeRefresh() { try { await refreshDB(); renderAll(); if(typeof refreshOpenTournamentTracking === "function") refreshOpenTournamentTracking(); return true; } catch(e) { console.error("Error cargando Supabase:",e); toast(`No se pudieron cargar los datos: ${e.message}`); return false; } }
 function showPage(name) {
-  if (name === "admin" && !isAdmin()) { toast("No tienes permisos de administración."); return; }
+  if (name === "admin" && !isStaff()) { toast("No tienes permisos de administración."); return; }
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById("page-" + name)?.classList.add("active");
   document.querySelectorAll(".nav-link").forEach(a => a.classList.toggle("active", a.dataset.page === name));
@@ -62,17 +67,17 @@ function renderAccount() {
   if(user){
     const initial=escapeHTML((user.name||"J").trim().charAt(0).toUpperCase());
     const avatar=user.avatar?`<img src="${escapeHTML(user.avatar)}" alt="">`:`<span>${initial}</span>`;
-    area.innerHTML=`<div class="account-user" title="${escapeHTML(user.name)}"><span class="account-avatar">${avatar}</span><span class="account-user-meta"><b>${escapeHTML(user.name)}</b><small>${isAdmin()?"ADMINISTRADOR":"JUGADOR"}</small></span></div><span class="account-divider" aria-hidden="true"></span><button class="account-icon-button" data-page="perfil" aria-label="Mi perfil" title="Mi perfil">${icon("profile")}</button><button class="account-icon-button account-logout" id="logoutButton" aria-label="Cerrar sesión" title="Cerrar sesión">${icon("logout")}</button>`;
+    area.innerHTML=`<div class="account-user" title="${escapeHTML(user.name)}"><span class="account-avatar">${avatar}</span><span class="account-user-meta"><b>${escapeHTML(user.name)}</b><small>${currentRoleLabel()}</small></span></div><span class="account-divider" aria-hidden="true"></span><button class="account-icon-button" data-page="perfil" aria-label="Mi perfil" title="Mi perfil">${icon("profile")}</button><button class="account-icon-button account-logout" id="logoutButton" aria-label="Cerrar sesión" title="Cerrar sesión">${icon("logout")}</button>`;
   }else{
     area.innerHTML='<button class="btn btn-outline" id="loginButton">Iniciar sesión</button><button class="btn btn-primary" id="registerButton">Registrarse</button>';
   }
-  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!isAdmin()));
+  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!isStaff()));
   const adminLink = document.getElementById("adminNavLink");
 
 if (adminLink) {
-    adminLink.classList.toggle("hidden", !isAdmin());
-    adminLink.setAttribute("aria-hidden", String(!isAdmin()));
-    adminLink.tabIndex = isAdmin() ? 0 : -1;
+    adminLink.classList.toggle("hidden", !isStaff());
+    adminLink.setAttribute("aria-hidden", String(!isStaff()));
+    adminLink.tabIndex = isStaff() ? 0 : -1;
 }
 }
 function renderStats(){const values=[[db.users.length,"JUGADORES REGISTRADOS"],[db.tournaments.length,"TORNEOS CREADOS"],[db.teams.length,"EQUIPOS"],[db.matches.length,"ENFRENTAMIENTOS"]];document.getElementById("statsGrid").innerHTML=values.map(x=>`<div class="stat"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");}

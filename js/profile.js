@@ -43,7 +43,7 @@ function pfAvatar(user, own) {
 function pfHero(user, own) {
   const { level, pct, next } = pfLevel(user);
   const since = new Date(user.createdAt || "").getFullYear();
-  const isAdminUser = String(user.role || "").toLowerCase() === "admin";
+  const roleLabel = ({ admin: "ADMINISTRADOR", organizer: "ORGANIZADOR", moderator: "MODERADOR", player: "JUGADOR" })[String(user.role || "player").toLowerCase()] || "JUGADOR";
   const safeLink = /^https:\/\//i.test(user.socialLink || "") ? user.socialLink : "";
   const particles = Array.from({ length: 9 }, (_, i) => `<i style="--x:${8 + i * 11}%;--d:${5 + (i % 4) * 1.6}s;--s:${i * -0.9}s"></i>`).join("");
   return `<section class="pf-hero" aria-label="Tarjeta de jugador">
@@ -54,7 +54,7 @@ function pfHero(user, own) {
       <div class="pf-identity">
         <div class="pf-tags">
           <span class="pf-tag pf-tag-live"><i></i>${own ? "TU PERFIL" : "PERFIL DE JUGADOR"}</span>
-          <span class="pf-tag">${isAdminUser ? "ADMINISTRADOR" : "JUGADOR"}</span>
+          <span class="pf-tag">${roleLabel}</span>
           ${Number.isFinite(since) ? `<span class="pf-tag">DESDE ${since}</span>` : ""}
         </div>
         <h2 class="pf-name" data-live="display_name">${escapeHTML(user.name)}</h2>

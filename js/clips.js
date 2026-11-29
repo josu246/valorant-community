@@ -65,7 +65,7 @@ async function loadClips() {
 function clipCardMarkup(clip, index) {
   const cat = CLIP_CATS[clip.category] || CLIP_CATS.honor;
   const tournament = clipTournamentName(clip);
-  const admin = isAdmin();
+  const admin = isStaff();
   return `<article class="cv-card cv-${clip.category}" style="--i:${index}" role="button" tabindex="0" data-clip-open="${clip.id}" aria-label="Reproducir clip: ${escapeHTML(clip.title)}">
     <div class="cv-thumb">
       <video src="${escapeHTML(clip.video_url)}#t=0.8" preload="metadata" muted loop playsinline></video>
@@ -88,7 +88,7 @@ function clipCardMarkup(clip, index) {
 function clipSectionMarkup(key) {
   const cat = CLIP_CATS[key];
   const items = clipsState.items.filter(c => c.category === key);
-  const admin = isAdmin();
+  const admin = isStaff();
   return `<section class="cv-section cv-${key}" aria-label="${cat.label}">
     <header class="cv-section-head">
       <div class="cv-section-icon">${cat.icon}</div>
@@ -110,7 +110,7 @@ function renderClips() {
   const page = document.getElementById("page-clips");
   if (!clipsState.loaded && !clipsState.loading && page?.classList.contains("active")) { loadClips(); }
 
-  const admin = isAdmin();
+  const admin = isStaff();
   const sig = [clipsState.loaded, clipsState.loading, clipsState.error, clipsState.filter, admin, db.tournaments.length, clipsState.items.map(c => c.id).join(",")].join("|");
   if (sig === clipsState.sig) return;
   clipsState.sig = sig;
@@ -150,14 +150,14 @@ function openClipModal(id) {
         ${clipDate(clip.created_at) ? `<span>◷ ${clipDate(clip.created_at)}</span>` : ""}
       </div>
       ${clip.description ? `<p>${escapeHTML(clip.description)}</p>` : ""}
-      ${isAdmin() ? `<button type="button" class="btn btn-outline cv-danger" data-clip-delete="${clip.id}">${CLIP_ICONS.trash}<span>ELIMINAR CLIP</span></button>` : ""}
+      ${isStaff() ? `<button type="button" class="btn btn-outline cv-danger" data-clip-delete="${clip.id}">${CLIP_ICONS.trash}<span>ELIMINAR CLIP</span></button>` : ""}
     </div>
   </div>`);
 }
 
 /* ---------- Subida (solo administradores) ---------- */
 function openClipUploadForm(category = "honor") {
-  if (!isAdmin()) return toast("Solo los administradores pueden subir clips.");
+  if (!isStaff()) return toast("Solo el personal autorizado puede subir clips.");
   const tournaments = [...db.tournaments].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   openModal(`<form id="clipForm" class="cv-form" novalidate>
     <span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
@@ -253,7 +253,7 @@ async function clipUploadWithProgress(path, file) {
 
 async function uploadClip(values, form) {
   const user = currentUser();
-  if (!user || !isAdmin()) return toast("Solo los administradores pueden subir clips.");
+  if (!user || !isStaff()) return toast("Solo el personal autorizado puede subir clips.");
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   const ext = ({ "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" })[values.file.type];
@@ -290,7 +290,7 @@ async function uploadClip(values, form) {
 
 async function deleteClip(id) {
   const clip = clipsState.items.find(c => c.id === id);
-  if (!clip || !isAdmin()) return;
+  if (!clip || !isStaff()) return;
   if (!confirm(`¿Eliminar el clip "${clip.title}"? Esta acción no se puede deshacer.`)) return;
   try {
     const { error } = await sbClient.from("clips").delete().eq("id", id);
